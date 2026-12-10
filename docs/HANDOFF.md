@@ -162,6 +162,10 @@ modules:
 (2026-11-24, Claude: a run that opens a window now plays the game without `--play` (Erik's first live run stopped at
 main 0x11854). Test runs are unchanged: with `--headless-frame`, `--dump-ds`, `--dump-every`, `--through-start` or
 `--dump-early` the port still stops at the compare points unless `--play` is given. bc0e03b.)
+(2026-12-10, Claude: Erik's installer. `tools\build_installer.ps1 -GameDir <installed game>` stages the two player
+zips and the game's files and compiles `tools\installer\advciv.iss` with Inno Setup 6.7.4 (C:\work\toolchain\innosetup)
+into one Advanced-Civilization-Setup-<V>.exe for ARM64 and x64, per user, game files inside: for Erik's family only,
+never published. Saves and ACIV.CFG survive upgrades and a plain uninstall.)
 
 ## Open
 
