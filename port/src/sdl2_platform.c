@@ -17,13 +17,30 @@ static SDL_Texture *g_tex;
 static int g_have_frame;                     /* the texture holds a frame (redrawn after a resize / full-screen switch) */
 
 /* The exe is a GUI program, so a double-click opens no console window. Started from a terminal without redirection, it
-   attaches to that terminal so the error messages still show (redirected output needs nothing). */
+   attaches to that terminal so the error messages still show (redirected output needs nothing).
+   The game reads its files (and writes the saves) in the current folder. When that folder has no OVL0.OVL but the exe's
+   own folder does (a shortcut without a "Start in" folder, an installed copy started from elsewhere), it moves there.
+   Only for a plain game start (no arguments but --original / nosnd / --intro): the check and tool modes name files
+   relative to the folder they were started in, and must never land in the game folder beside the saves. */
 void platform_console(void) {
 #ifdef _WIN32
     HANDLE h = GetStdHandle(STD_ERROR_HANDLE);
     if ((h == NULL || h == INVALID_HANDLE_VALUE) && AttachConsole(ATTACH_PARENT_PROCESS)) {
         if (!freopen("CONOUT$", "w", stdout)) return;
         if (!freopen("CONOUT$", "w", stderr)) return;
+    }
+    for (int i = 1; i < __argc; i++)
+        if (strcmp(__argv[i], "--original") && strcmp(__argv[i], "nosnd") && strcmp(__argv[i], "--intro")) return;
+    if (GetFileAttributesW(L"OVL0.OVL") == INVALID_FILE_ATTRIBUTES) {
+        wchar_t dir[MAX_PATH + 16];
+        DWORD n = GetModuleFileNameW(NULL, dir, MAX_PATH);
+        if (n == 0 || n >= MAX_PATH) return;
+        wchar_t *slash = wcsrchr(dir, L'\\');
+        if (!slash) return;
+        wcscpy(slash + 1, L"OVL0.OVL");
+        if (GetFileAttributesW(dir) == INVALID_FILE_ATTRIBUTES) return;
+        slash[1] = 0;
+        SetCurrentDirectoryW(dir);
     }
 #endif
 }
