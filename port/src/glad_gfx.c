@@ -120,7 +120,9 @@ void gl_grid_B67C(void) {
     for (uint16_t si = 0x7C1E; si < 0x7C72; si += 6)                 /* b6b8 */
         nv_sprite_8E62(W(SH_ARENA), B(si), SW(si - 4), SW(si - 2));
     nv_target_screen_680F();
-    nv_restore_6973(0, 0, 0x13F, 0xC7);
+    /* port: not shown here; every caller draws the cards on top and shows them with the message box that follows (a
+       present here blanked the cards for one display frame between the two picks and before VERSUS, 2026-12-18) */
+    nv_restore_quiet_6973(0, 0, 0x13F, 0xC7);
 }
 
 /* 6738(n) -> DS:C072 */

@@ -536,8 +536,9 @@ static void tick_B190(void) {
     }
     memmove(&g_ds[0xC0DA], &g_ds[0x83DC], 8);
     nv_target_screen_680F();
-    nv_restore_6973(SW(0x83D4), SW(0x83D6), SW(0x83D8), SW(0x83DA));
-    nv_restore_6973(0x68, 0x16, 0x113, 0x27);
+    /* port: shown once, after the dots (a present after each restore showed the minimap without them, Erik 2026-12-18) */
+    nv_restore_quiet_6973(SW(0x83D4), SW(0x83D6), SW(0x83D8), SW(0x83DA));
+    nv_restore_quiet_6973(0x68, 0x16, 0x113, 0x27);
     int n = 0;
     for (int i = 0; i < 4; i++) {                                    /* b3eb: the dots */
         if (W(REC(i, R_RUN)) == 0) continue;
@@ -549,6 +550,7 @@ static void tick_B190(void) {
         rc_pixel_82DE(x, y);
         g_dot_y = (uint16_t)y;
     }
+    nv_show();
     if (W(0xC2F8) && B(0xC301) != 7) {
         if (n == 1 && B(0xC301) != 5 && B(0xC301) != 0xB) { setW(0xC32C, 0xFFFF); setW(0xC320, (uint16_t)(W(0xC322) + 1)); }
     } else setW(0xC32C, 0xFFFF);

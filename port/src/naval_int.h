@@ -79,6 +79,8 @@ void     nv_flip_6887(void);
 void     nv_save_67B6(void);
 void     nv_save_691B(int x0, int y0, int x1, int y1);
 void     nv_restore_6973(int x0, int y0, int x1, int y1);
+void     nv_restore_quiet_6973(int x0, int y0, int x1, int y1);   /* 6973 without showing the screen (then nv_show) */
+void     nv_show(void);                                           /* show the screen (window runs only) */
 void     nv_fill_7E74(int x0, int y0, int x1, int y1);
 void     nv_hline_7ECA(int x0, int y, int x1);
 void     nv_font(uint16_t block);       /* rep movsw DS:9B56 <- block (A05C big, A3B4 small) */
